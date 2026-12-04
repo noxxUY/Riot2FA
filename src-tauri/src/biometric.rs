@@ -1,9 +1,20 @@
+// Windows build ships without an app lock, so there is nothing to unlock.
+#[cfg(not(target_os = "macos"))]
+#[tauri::command]
+pub fn biometric_unlock(allow_biometrics: bool) -> Result<bool, String> {
+    let _ = allow_biometrics;
+    Ok(true)
+}
+
+#[cfg(target_os = "macos")]
 use std::sync::mpsc;
 
+#[cfg(target_os = "macos")]
 use robius_authentication::{
     AndroidText, BiometricStrength, Context, PolicyBuilder, Text, WindowsText,
 };
 
+#[cfg(target_os = "macos")]
 #[tauri::command]
 pub fn biometric_unlock(allow_biometrics: bool) -> Result<bool, String> {
     let text = Text {

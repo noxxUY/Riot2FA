@@ -2,10 +2,11 @@ import { applyTheme, type ThemeKey } from "./themes";
 import { detectLang, translator, type Lang } from "./i18n";
 import type { Account, OnboardingStep, Protection, Screen, Settings } from "./types";
 import { vaultLoad, vaultSave } from "./tauri";
+import { isWindows } from "./platform";
 
-export const ONBOARDING_STEPS: OnboardingStep[] = [
-  "welcome", "theme", "protection", "tutorial",
-];
+export const ONBOARDING_STEPS: OnboardingStep[] = isWindows
+  ? ["welcome", "theme", "tutorial"]
+  : ["welcome", "theme", "protection", "tutorial"];
 
 const PREFS_KEY = "riot2fa.prefs.v1";
 
@@ -61,7 +62,7 @@ class AppState {
     applyTheme(this.theme);
 
     if (p.onboardingDone) {
-      this.screen = this.protection ? "lock" : "accounts";
+      this.screen = isWindows ? "accounts" : "lock";
     }
 
     setInterval(() => {
@@ -145,6 +146,7 @@ class AppState {
   }
 
   lock() {
+    if (isWindows) return;
     this.revealId = null;
     this.screen = "lock";
   }

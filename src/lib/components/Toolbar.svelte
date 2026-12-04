@@ -1,6 +1,7 @@
 <script lang="ts">
   import { app } from "../app.svelte";
   import Icon from "./Icon.svelte";
+  import { isWindows } from "../platform";
 
   let { title }: { title: string } = $props();
 </script>
@@ -14,9 +15,11 @@
     <button class="icon-btn" type="button" title={app.t("tipSettings")} aria-label={app.t("tipSettings")} onclick={() => app.go("settings")}>
       <Icon name="settings" />
     </button>
-    <button class="icon-btn" type="button" title={app.t("tipLock")} aria-label={app.t("tipLock")} onclick={() => app.lock()}>
-      <Icon name="lock" />
-    </button>
+    {#if !isWindows}
+      <button class="icon-btn" type="button" title={app.t("tipLock")} aria-label={app.t("tipLock")} onclick={() => app.lock()}>
+        <Icon name="lock" />
+      </button>
+    {/if}
     <button class="add-btn" type="button" onclick={() => app.openAdd()}>
       <Icon name="plus" size={16} stroke={2.25} />
       {app.t("add")}

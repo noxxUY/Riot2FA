@@ -1,3 +1,5 @@
+import { isWindows } from "./platform";
+
 export type Lang = "en" | "es" | "pt" | "ru";
 export const LANGS: Lang[] = ["en", "es", "pt", "ru"];
 
@@ -98,6 +100,11 @@ const en: Dict = {
   hideCode: "Hide the code again",
   hide5: "After 5 seconds", hide10: "After 10 seconds", hide30: "After 30 seconds",
   encNote: "Accounts are stored encrypted on this Mac. They're only decrypted after you unlock.",
+
+  welcomeSubWin: "Your Riot verification codes, on your PC. No phone.",
+  featEncTitleWin: "Encrypted on this PC",
+  featEncDescWin: "The key is kept in Windows Credential Manager, tied to your Windows account.",
+  encNoteWin: "Accounts are stored encrypted on this PC. The key lives in Windows Credential Manager.",
   secHelp: "Help",
   replayTutorial: "See the tutorial again",
   aboutNote: "Riot2FA 1.0 · Standalone app, not affiliated with Riot Games.",
@@ -201,6 +208,11 @@ const es: Dict = {
   hideCode: "Volver a ocultar el código",
   hide5: "A los 5 segundos", hide10: "A los 10 segundos", hide30: "A los 30 segundos",
   encNote: "Las cuentas se guardan cifradas en este Mac. Sólo se descifran después de desbloquear.",
+
+  welcomeSubWin: "Tus códigos de verificación de Riot, en tu PC. Sin teléfono.",
+  featEncTitleWin: "Cifrado en esta PC",
+  featEncDescWin: "La clave queda en el Administrador de credenciales de Windows, atada a tu usuario.",
+  encNoteWin: "Las cuentas se guardan cifradas en esta PC. La clave vive en el Administrador de credenciales de Windows.",
   secHelp: "Ayuda",
   replayTutorial: "Ver el tutorial otra vez",
   aboutNote: "Riot2FA 1.0 · App independiente, no está afiliada a Riot Games.",
@@ -219,5 +231,7 @@ export function detectLang(): Lang {
 }
 
 export function translator(lang: Lang) {
-  return (key: string): string => MESSAGES[lang]?.[key] ?? en[key] ?? key;
+  const lookup = (key: string) => MESSAGES[lang]?.[key] ?? en[key];
+  return (key: string): string =>
+    (isWindows ? lookup(key + "Win") : undefined) ?? lookup(key) ?? key;
 }

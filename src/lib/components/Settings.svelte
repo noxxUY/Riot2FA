@@ -3,6 +3,7 @@
   import { THEMES, THEME_ORDER, type ThemeKey } from "../themes";
   import type { Protection } from "../types";
   import Icon from "./Icon.svelte";
+  import { isWindows } from "../platform";
 
   const themeLabel: Record<ThemeKey, string> = {
     light: "themeLight", dark: "themeDark", red: "themeRed", graphite: "themeGraphite",
@@ -41,6 +42,7 @@
   <section>
     <h3>{app.t("secSecurity")}</h3>
     <div class="card">
+      {#if !isWindows}
       <div class="row">
         <span>{app.t("unlockWith")}</span>
         <div class="seg" role="group" aria-label={app.t("unlockWith")}>
@@ -63,6 +65,7 @@
           <option value="0">{app.t("autoLockNever")}</option>
         </select>
       </div>
+      {/if}
       <div class="row last">
         <label for="hide">{app.t("hideCode")}</label>
         <select id="hide" value={String(app.settings.hideAfter)} onchange={(e) => app.updateSettings({ hideAfter: Number((e.target as HTMLSelectElement).value) })}>

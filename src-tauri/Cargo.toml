@@ -29,10 +29,11 @@ reqwest = { version = "0.12", default-features = false, features = ["blocking", 
 chacha20poly1305 = "0.10"
 getrandom = "0.2"
 base64 = "0.22"
-keyring = { version = "3", features = ["apple-native"] }
+keyring = { version = "3", features = ["apple-native", "windows-native"] }
 
 flate2 = "1"
 
+[target.'cfg(target_os = "macos")'.dependencies]
 robius-authentication = "0.3"
 
 [dev-dependencies]

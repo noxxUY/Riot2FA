@@ -40,7 +40,7 @@
 
 <style>
   :global(:root) {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, sans-serif;
     font-size: 14px;
   }
   :global(body) {
